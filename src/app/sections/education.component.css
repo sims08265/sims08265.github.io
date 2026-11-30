@@ -46,6 +46,19 @@ li::before { content: ""; position: absolute; left: 0; top: .62em; width: 12px; 
 .ring-label b { font: 700 1.6rem/1 var(--font-display); color: var(--heading); }
 .ring-label small { font-size: .62rem; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); margin-top: 4px; }
 
+/* ---------- Certifications ---------- */
+.certs { margin-top: 56px; }
+.certs h3 { font: 500 .78rem var(--font-mono); text-transform: uppercase; letter-spacing: .16em; color: var(--muted); }
+.cert-list { margin-top: 18px; gap: 14px; }
+.cert {
+  display: flex; align-items: center; gap: 18px; padding: 18px 22px; border-radius: var(--radius);
+  border: 1px solid var(--border); background: var(--card); transition: border-color .25s;
+}
+.cert::before { display: none; }
+.cert:hover { border-color: rgba(var(--accent-rgb), .45); }
+.cert-info b { display: block; font: 600 1.05rem/1.3 var(--font-display); color: var(--heading); }
+.cert-info small { display: block; margin-top: 4px; color: var(--muted); font-size: .88rem; }
+
 @media (max-width: 860px) {
   .layout { grid-template-columns: minmax(0, 1fr); }
   .step { gap: 18px; padding-left: 18px; }

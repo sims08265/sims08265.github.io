@@ -24,6 +24,7 @@ const FR = {
   'badge.role': 'Élève-ingénieur · IA', 'badge.level': 'NIVEAU', 'badge.loc': 'LIEU', 'badge.status': 'STATUT',
   'badge.online': 'EN LIGNE', 'badge.open': 'stage IA · août 2027',
   'edu.tag': 'education', 'edu.title': 'Mon', 'edu.hl': 'parcours.', 'edu.sub': 'Sélectionnez une étape pour en voir le détail.',
+  'cert.title': 'Certifications', 'cert.valid': "Valable jusqu'en",
   'skills.tag': 'stack', 'skills.title': 'La boîte', 'skills.hl': 'à outils.', 'skills.sub': 'Choisissez une catégorie — les technologies se mettent en orbite.',
   'proj.tag': 'projects', 'proj.title': 'Projets', 'proj.hl': 'sélectionnés.', 'proj.sub': "Un projet de fin d'études, un hackathon, un projet cloud et un client réel.",
   'proj.private': 'Code privé — démo sur demande',
@@ -60,6 +61,7 @@ export const UI_TEXT: Record<Lang, Record<UiKey, string>> = {
     'badge.role': 'Engineering student · AI', 'badge.level': 'LEVEL', 'badge.loc': 'LOC', 'badge.status': 'STATUS',
     'badge.online': 'ONLINE', 'badge.open': 'AI internship · Aug 2027',
     'edu.tag': 'education', 'edu.title': 'My', 'edu.hl': 'journey.', 'edu.sub': 'Select a step to see the details.',
+    'cert.title': 'Certifications', 'cert.valid': 'Valid until',
     'skills.tag': 'stack', 'skills.title': 'The', 'skills.hl': 'toolbox.', 'skills.sub': 'Pick a category — the technologies go into orbit.',
     'proj.tag': 'projects', 'proj.title': 'Selected', 'proj.hl': 'projects.', 'proj.sub': 'A final-year project, a hackathon, a cloud project and a real client.',
     'proj.private': 'Code private — demo on request',
@@ -198,6 +200,14 @@ export const EDUCATION: Education[] = [
       en: ['Science track — Mathematics and Physical Sciences'],
     },
   },
+];
+
+/* ================= Certifications ================= */
+// Uniquement les certifications obtenues (pas les examens prévus). Dates au format MM/AAAA.
+export interface Certification { name: Localized; issuer: string; date: string; validUntil?: string; }
+export const CERTIFICATIONS: Certification[] = [
+  { name: same('Oracle Cloud Infrastructure 2026 Certified AI Foundations Associate'), issuer: 'Oracle',
+    date: '11/2026', validUntil: '11/2028' },
 ];
 
 /* ================= Compétences ================= */

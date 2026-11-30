@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { I18nService } from '../core/i18n.service';
-import { EDUCATION } from '../core/portfolio.data';
+import { CERTIFICATIONS, EDUCATION } from '../core/portfolio.data';
 import { IconComponent } from '../shared/icon.component';
 import { RevealDirective } from '../shared/reveal.directive';
 import { SectionHeadComponent } from '../shared/section-head.component';
@@ -68,6 +68,23 @@ const RING = 2 * Math.PI * 52; // circonférence du cercle de progression (r = 5
             </div>
           </article>
         </div>
+
+        @if (certifications.length) {
+          <div class="certs" appReveal>
+            <h3 class="mono">{{ i18n.t('cert.title') }}</h3>
+            <ul class="cert-list">
+              @for (c of certifications; track c.date + c.issuer) {
+                <li class="cert">
+                  <span class="icon-tile"><app-icon name="shield" /></span>
+                  <span class="cert-info">
+                    <b>{{ i18n.l(c.name) }}</b>
+                    <small>{{ c.issuer }} · {{ c.date }}@if (c.validUntil) { · {{ i18n.t('cert.valid') }} {{ c.validUntil }} }</small>
+                  </span>
+                </li>
+              }
+            </ul>
+          </div>
+        }
       </div>
     </section>
   `,
@@ -75,6 +92,7 @@ const RING = 2 * Math.PI * 52; // circonférence du cercle de progression (r = 5
 export class EducationComponent {
   protected readonly i18n = inject(I18nService);
   protected readonly education = EDUCATION;
+  protected readonly certifications = CERTIFICATIONS;
   protected readonly ring = RING;
   protected readonly selectedId = signal(EDUCATION[0].id);
   protected readonly selected = computed(() => EDUCATION.find(e => e.id === this.selectedId()) ?? EDUCATION[0]);

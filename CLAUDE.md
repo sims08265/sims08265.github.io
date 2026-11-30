@@ -39,7 +39,7 @@ owner's approval before committing.
 
 - `PROFILE`: identity, contact links, CV file, stats, languages, focus areas. `SITE`: title/description/Open Graph.
 - `UI_TEXT`: all interface text and the About paragraphs. `TERMINAL`, `HERO_FLOATS`, `MARQUEE`: hero.
-- `EDUCATION`, `SKILLS`, `PROJECTS`, `EXPERIENCES`, `INTERESTS`: sections. An education item without `progress`
+- `EDUCATION`, `CERTIFICATIONS` (shown under Education; obtained only), `SKILLS`, `PROJECTS`, `EXPERIENCES`, `INTERESTS`: sections. An education item without `progress`
   is shown as in progress (no invented percentage). Project `size`: `featured` or `small`.
 - New project illustration: add a case in `src/app/shared/project-art.component.ts` and its `art` key in `Project`.
 
